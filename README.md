@@ -1,58 +1,278 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🛒 DagangIN
+### Urus Dagang Jadi Gampang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Pengembangan Aplikasi Manajemen Toko Kelontong Berbasis Web**
 
-## About Laravel
+DagangIN merupakan aplikasi berbasis web yang dikembangkan untuk membantu pemilik atau pengelola toko kelontong dalam mengelola data barang, memantau persediaan, mencatat transaksi penjualan, serta melihat ringkasan dan riwayat penjualan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Aplikasi ini dirancang dengan antarmuka sederhana agar mudah digunakan melalui komputer maupun handphone tanpa perlu memasang aplikasi khusus.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 📌 Informasi Proyek
 
-## Learning Laravel
+| Keterangan | Detail |
+|---|---|
+| Nama Produk | DagangIN |
+| Slogan | Urus Dagang Jadi Gampang |
+| Kategori | Aplikasi Web |
+| Kelompok | 11 |
+| Kelas | IF703 |
+| Program Studi | Informatika PJJ S1 |
+| Target Pengguna | Pemilik/Pengelola Toko Kelontong |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🚀 Teknologi dan Peralatan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Teknologi | Penggunaan |
+|---|---|
+| PHP | Bahasa pemrograman |
+| Laravel | Backend framework |
+| MariaDB | Sistem database |
+| phpMyAdmin | Pengelolaan database |
+| Bootstrap | Framework antarmuka |
+| HTML, CSS, JavaScript | Pengembangan tampilan |
+| Laragon | Server lokal |
+| Git & GitHub | Version control dan kolaborasi |
+| Visual Studio Code | Code editor |
+| Figma | Perancangan UI |
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 📋 Fitur Utama (MVP)
+
+Pengembangan DagangIN memiliki empat prioritas fitur utama:
+
+### 1. Autentikasi Pengguna
+- Login dan logout.
+- Validasi username dan password.
+- Proteksi halaman agar tidak dapat diakses tanpa login.
+
+### 2. Manajemen Data Barang
+- Menambahkan barang.
+- Mengubah data barang.
+- Menghapus barang.
+- Melihat daftar dan stok barang.
+
+### 3. Transaksi Penjualan
+- Mencatat transaksi penjualan.
+- Menghitung total transaksi.
+- Mengurangi stok barang secara otomatis.
+- Menolak transaksi apabila jumlah penjualan melebihi stok.
+
+### 4. Dashboard dan Laporan
+- Menampilkan ringkasan penjualan.
+- Menampilkan riwayat transaksi.
+- Menampilkan laporan penjualan.
+- Memberikan peringatan ketika stok mencapai batas minimum.
+
+---
+
+## ⚙️ Persyaratan Instalasi
+
+Pastikan perangkat sudah memiliki:
+
+- PHP
+- Composer
+- MariaDB / MySQL
+- Git
+- Laragon
+- Web browser
+
+---
+
+## 💻 Panduan Instalasi
+
+### 1. Clone Repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/AlifHammam/dagangin.git
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Masuk ke Folder Proyek
 
-## Contributing
+```bash
+cd dagangin
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Install Dependencies
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Konfigurasi Environment
 
-## Security Vulnerabilities
+Salin file `.env.example` menjadi `.env`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Untuk Windows CMD:
 
-## License
+```bash
+copy .env.example .env
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Buat Database
+
+1. Jalankan Laragon.
+2. Aktifkan Apache dan MySQL/MariaDB.
+3. Buka phpMyAdmin.
+4. Buat database dengan nama `dagangin`.
+
+Sesuaikan konfigurasi database pada file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=dagangin
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan username dan password dengan konfigurasi database lokal masing-masing.
+
+### 7. Import Database
+
+Import berkas SQL database DagangIN melalui phpMyAdmin setelah berkas database tersedia di repository.
+
+Langkah import:
+
+1. Buka phpMyAdmin.
+2. Pilih database `dagangin`.
+3. Buka tab Import.
+4. Pilih berkas SQL DagangIN.
+5. Klik Import.
+
+**Catatan:** Struktur tabel dan data contoh mengikuti berkas SQL yang disepakati tim. Tidak perlu menjalankan `php artisan migrate` pada prosedur instalasi ini.
+
+### 8. Jalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Akses aplikasi melalui browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## 🌿 Git & Branch Management
+
+Repository ini menggunakan dua branch utama:
+
+| Branch | Fungsi |
+|---|---|
+| `main` | Versi stabil aplikasi |
+| `development` | Integrasi dan pengembangan fitur |
+
+### Aturan Pengembangan
+
+1. Tidak melakukan perubahan langsung pada branch `main`.
+2. Gunakan branch `development` sebagai dasar pengembangan fitur.
+3. Setiap anggota membuat branch tersendiri sesuai tugas.
+4. Gunakan Pull Request untuk menggabungkan perubahan.
+5. Ketua kelompok melakukan review sebelum perubahan di-merge.
+6. Perubahan struktur database harus disepakati oleh ketua kelompok dan penanggung jawab database.
+
+### Membuat Branch Fitur
+
+```bash
+git checkout development
+git pull origin development
+git checkout -b feature/nama-fitur
+```
+
+### Mengirim Perubahan
+
+```bash
+git add .
+git commit -m "feat: deskripsi perubahan"
+git push -u origin feature/nama-fitur
+```
+
+Setelah itu, buat Pull Request menuju branch `development`.
+
+---
+
+## 👥 Tim Pengembang
+
+| No. | Nama | NIM | Tanggung Jawab |
+|---|---|---|---|
+| 1 | Alif Hammam Multazam (Ketua) | 240401010043 | Penentuan teknologi, setup repository dan kerangka aplikasi, autentikasi, template UI, standar coding dan Git, review Pull Request |
+| 2 | Abdul Zaki Al-Muttaqin | 240401010042 | Modul data barang: tambah, ubah, hapus, dan lihat stok |
+| 3 | Rafa Hidayah | 240401010203 | Database: ERD, tabel dan relasi, data contoh, query laporan, dokumentasi struktur database |
+| 4 | Devi Muawatul Mukaromah | 250401020056 | Modul transaksi penjualan: perhitungan total, pengurangan stok otomatis, dan riwayat transaksi |
+| 5 | Liah Siti Komariah | 250401020065 | Dashboard, laporan, peringatan stok minimum, dan rancangan UI |
+
+---
+
+## 📅 Rencana Pengembangan
+
+| Periode | Target |
+|---|---|
+| Minggu 2–4 | Kesepakatan kebutuhan dan teknologi, ERD, wireframe UI, repository, kerangka aplikasi, database, dan login |
+| Minggu 5–8 (UTS) | Prototipe modul barang, transaksi, dan dashboard |
+| Minggu 9–12 (Tugas 2) | Integrasi seluruh modul, pengujian, README, dan dokumentasi teknis |
+| Minggu 13–16 (UAS) | Perbaikan bug, penyempurnaan tampilan, poster digital, video demo, dan pameran virtual |
+
+---
+
+## 🧪 Rencana Pengujian
+
+| No. | Skenario | Hasil yang Diharapkan |
+|---|---|---|
+| 1 | Login menggunakan akun benar dan password salah | Login berhasil atau ditolak sesuai kredensial |
+| 2 | Menjual 2 unit barang | Transaksi tersimpan dan stok berkurang 2 |
+| 3 | Menjual barang melebihi stok | Transaksi ditolak dan stok tidak berubah |
+
+---
+
+## 🔒 Keamanan dan Ketentuan
+
+- Menggunakan data contoh fiktif selama pengembangan.
+- Password pengguna disimpan dalam bentuk hash.
+- File konfigurasi rahasia `.env` tidak boleh diunggah ke GitHub.
+- Akses halaman aplikasi dibatasi melalui autentikasi.
+- Sumber dan lisensi template UI open source dicantumkan apabila digunakan.
+- Perubahan struktur database harus melalui kesepakatan tim.
+
+---
+
+## 📍 Batasan Produk
+
+Pada tahap pengembangan awal, DagangIN berfokus pada pengelolaan barang, stok, transaksi penjualan, dashboard, dan laporan.
+
+Aplikasi belum mencakup:
+- Pembayaran digital.
+- Fitur cetak struk.
+- Integrasi dengan toko lain.
+
+---
+
+## 📦 Luaran Proyek
+
+Hasil akhir pengembangan meliputi:
+
+1. Repository GitHub berisi kode aplikasi.
+2. README dan dokumentasi teknis.
+3. Berkas SQL database.
+4. Aplikasi web yang dapat dijalankan secara lokal.
+5. Poster digital dan video demonstrasi.
+
+---
+
+**Status Proyek:** Dalam Tahap Pengembangan
+
+**Repository:** https://github.com/AlifHammam/dagangin
+
+© 2026 DagangIN — Kelompok 11, IF703.

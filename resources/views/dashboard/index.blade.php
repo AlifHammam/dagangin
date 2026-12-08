@@ -1,2 +1,7 @@
-<h1>DagangIN</h1>
-<p>Kerangka aplikasi berjalan.</p>
+@extends('layouts.app')
+
+@section('title', 'Dashboard')
+
+@section('content')
+    <p>Kerangka aplikasi berjalan.</p>
+@endsection

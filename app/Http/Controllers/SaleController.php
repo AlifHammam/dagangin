@@ -39,7 +39,7 @@ class SaleController extends Controller
             ->when($endDate, fn ($query) => $query->whereDate('created_at', '<=', $endDate));
 
         $totalTransactions = (clone $baseQuery)->count();
-        $totalRevenue = (float) (clone $baseQuery)->sum('total');
+        $totalRevenue = (float) (clone $baseQuery)->sum('total_amount');
 
         $sales = $baseQuery
             ->with(['user', 'details.product'])
@@ -60,13 +60,19 @@ class SaleController extends Controller
     /**
      * Tampilkan form pencatatan transaksi penjualan baru.
      */
-    public function create(): View
+    public function create()
     {
-        $products = Product::query()
-            ->orderBy('name')
-            ->get(['product_id', 'name', 'price', 'stock', 'min_stock']);
+        $products = Product::where('status', 'active')
+            ->orderBy('product_name', 'asc')
+            ->get([
+                'product_id',
+                'product_name',
+                'price',
+                'stock',
+                'minimum_stock'
+            ]);
 
-        return view('sale.create', compact('products'));
+    return view('sale.create', compact('products'));
     }
 
     /**

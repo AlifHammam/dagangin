@@ -8,21 +8,24 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Product extends Model
 {
     protected $table = 'product';
+
     protected $primaryKey = 'product_id';
 
     protected $fillable = [
-        'name',
+        'product_code',
+        'product_name',
         'price',
         'stock',
-        'min_stock',
+        'minimum_stock',
+        'status',
     ];
 
     protected function casts(): array
     {
         return [
             'price' => 'decimal:2',
-            'stock' => 'integer',
-            'min_stock' => 'integer',
+            'stock' => 'decimal:3',
+            'minimum_stock' => 'decimal:3',
         ];
     }
 

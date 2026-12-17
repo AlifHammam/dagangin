@@ -11,20 +11,20 @@ class Sale extends Model
     protected $table = 'sale';
     protected $primaryKey = 'sale_id';
 
+    // Tabel sale hanya punya created_at, tanpa updated_at.
     const UPDATED_AT = null;
 
     protected $fillable = [
+        'invoice_num',
         'user_id',
-        'total',
+        'sale_date',
+        'total_amount',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'total' => 'decimal:2',
-            'created_at' => 'datetime',
-        ];
-    }
+    protected $casts = [
+        'sale_date' => 'datetime',
+        'total_amount' => 'decimal:2',
+    ];
 
     public function user(): BelongsTo
     {

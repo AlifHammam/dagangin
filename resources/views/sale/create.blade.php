@@ -49,6 +49,7 @@
                             @foreach ($oldItems as $index => $oldItem)
                                 <tr class="sale-item-row">
                                     <td>
+                                        {{-- Wajib: name memakai $index, dan class product-select (dipakai JavaScript) --}}
                                         <select name="items[{{ $index }}][product_id]"
                                                 class="form-select product-select"
                                                 required>
@@ -56,11 +57,11 @@
                                             @foreach ($products as $product)
                                                 <option value="{{ $product->product_id }}"
                                                         data-price="{{ (float) $product->price }}"
-                                                        data-stock="{{ $product->stock }}"
-                                                        data-min-stock="{{ $product->min_stock }}"
+                                                        data-stock="{{ (float) $product->stock }}"
+                                                        data-min-stock="{{ (float) $product->minimum_stock }}"
                                                         {{ (string) ($oldItem['product_id'] ?? '') === (string) $product->product_id ? 'selected' : '' }}
                                                         {{ $product->stock <= 0 ? 'disabled' : '' }}>
-                                                    {{ $product->name }}{{ $product->stock <= 0 ? ' (Stok Habis)' : '' }}
+                                                    {{ $product->product_name }}{{ $product->stock <= 0 ? ' (Stok Habis)' : '' }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -73,7 +74,8 @@
                                         <input type="number"
                                                name="items[{{ $index }}][quantity]"
                                                class="form-control quantity-input"
-                                               min="1"
+                                               min="0.001"
+                                               step="0.001"
                                                value="{{ $oldItem['quantity'] ?? 1 }}"
                                                required>
                                         <div class="text-danger small stock-warning d-none mt-1">
@@ -119,6 +121,7 @@
         </div>
     </form>
 
+    {{-- Template baris baru (dipakai tombol "+ Tambah Barang"). Isi opsi harus sama dengan baris pertama. --}}
     <template id="sale-row-template">
         <tr class="sale-item-row">
             <td>
@@ -129,10 +132,10 @@
                     @foreach ($products as $product)
                         <option value="{{ $product->product_id }}"
                                 data-price="{{ (float) $product->price }}"
-                                data-stock="{{ $product->stock }}"
-                                data-min-stock="{{ $product->min_stock }}"
+                                data-stock="{{ (float) $product->stock }}"
+                                data-min-stock="{{ (float) $product->minimum_stock }}"
                                 {{ $product->stock <= 0 ? 'disabled' : '' }}>
-                            {{ $product->name }}{{ $product->stock <= 0 ? ' (Stok Habis)' : '' }}
+                            {{ $product->product_name }}{{ $product->stock <= 0 ? ' (Stok Habis)' : '' }}
                         </option>
                     @endforeach
                 </select>
@@ -145,7 +148,8 @@
                 <input type="number"
                        name="items[__INDEX__][quantity]"
                        class="form-control quantity-input"
-                       min="1"
+                       min="0.001"
+                       step="0.001"
                        value="1"
                        required>
                 <div class="text-danger small stock-warning d-none mt-1">
@@ -179,6 +183,13 @@ document.addEventListener('DOMContentLoaded', () => {
         return 'Rp ' + Math.round(amount).toLocaleString('id-ID');
     };
 
+    // Jumlah boleh desimal (misalnya barang per kg); tampilkan tanpa nol di belakang koma
+    const formatQty = (value) => {
+        return (Math.round(value * 1000) / 1000).toLocaleString('id-ID');
+    };
+
+    const parseQty = (value) => Math.max(0, parseFloat(value) || 0);
+
     const updateRemoveButtons = () => {
         const buttons = tbody.querySelectorAll('.remove-row-btn');
         const disableDelete = buttons.length <= 1;
@@ -196,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const select = row.querySelector('.product-select');
             const qtyInput = row.querySelector('.quantity-input');
             const productId = select.value;
-            const qty = Math.max(0, parseInt(qtyInput.value, 10) || 0);
+            const qty = parseQty(qtyInput.value);
 
             if (productId) {
                 requestedByProduct[productId] = (requestedByProduct[productId] || 0) + qty;
@@ -216,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const selectedOption = select.options[select.selectedIndex];
             const productId = select.value;
-            const qty = Math.max(0, parseInt(qtyInput.value, 10) || 0);
+            const qty = parseQty(qtyInput.value);
 
             if (!productId || !selectedOption) {
                 priceCell.textContent = 'Rp 0';
@@ -228,14 +239,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const price = parseFloat(selectedOption.dataset.price || '0');
-            const stock = parseInt(selectedOption.dataset.stock || '0', 10);
-            const minStock = parseInt(selectedOption.dataset.minStock || '0', 10);
+            const stock = parseFloat(selectedOption.dataset.stock || '0');
+            const minStock = parseFloat(selectedOption.dataset.minStock || '0');
             const subtotal = price * qty;
 
             priceCell.textContent = formatRupiah(price);
             subtotalCell.textContent = formatRupiah(subtotal);
 
-            stockBadge.textContent = stock + ' unit';
+            stockBadge.textContent = formatQty(stock) + ' unit';
             if (stock <= 0) {
                 stockBadge.className = 'badge bg-danger-subtle text-danger stock-badge';
             } else if (stock <= minStock) {
@@ -245,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const combinedQty = requestedByProduct[productId] || 0;
-            if (qty > 0 && combinedQty > stock) {
+            if (qty > 0 && combinedQty > stock + 0.0005) {
                 stockWarning.classList.remove('d-none');
             } else {
                 stockWarning.classList.add('d-none');
@@ -255,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
             grandTotal += subtotal;
         });
 
-        totalItemsEl.textContent = totalItems + ' unit';
+        totalItemsEl.textContent = formatQty(totalItems) + ' unit';
         grandTotalEl.textContent = formatRupiah(grandTotal);
         updateRemoveButtons();
     };

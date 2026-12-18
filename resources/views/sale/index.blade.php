@@ -75,12 +75,12 @@
                 <tbody>
                     @forelse ($sales as $sale)
                         <tr>
-                            <td class="fw-semibold">#{{ $sale->sale_id }}</td>
-                            <td class="text-nowrap">{{ $sale->created_at?->format('d/m/Y H:i') ?? '-' }}</td>
+                            <td class="fw-semibold">{{ $sale->invoice_num ?: '#' . $sale->sale_id }}</td>
+                            <td class="text-nowrap">{{ ($sale->sale_date ?? $sale->created_at)?->format('d/m/Y H:i') ?? '-' }}</td>
                             <td>{{ $sale->user->name ?? '-' }}</td>
-                            <td>{{ (int) ($sale->total_items ?? 0) }} unit</td>
+                            <td>{{ rtrim(rtrim(number_format((float) ($sale->total_items ?? 0), 3, ',', '.'), '0'), ',') }} unit</td>
                             <td class="fw-semibold text-nowrap">
-                                Rp {{ number_format((float) $sale->total, 0, ',', '.') }}
+                                Rp {{ number_format((float) $sale->total_amount, 0, ',', '.') }}
                             </td>
                             <td class="text-center">
                                 <a href="{{ route('sale.show', $sale) }}" class="btn btn-outline-primary btn-sm">

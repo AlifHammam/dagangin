@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Models;
@@ -22,6 +21,6 @@ class User extends Authenticatable
 
     public function getAuthPassword()
     {
-        return $this->attributes['PASSWORD'];
+        return $this->attributes['password'];
     }
 }

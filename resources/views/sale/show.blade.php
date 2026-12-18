@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Detail Transaksi #' . $sale->sale_id)
+@section('title', 'Detail Transaksi ' . ($sale->invoice_num ?: '#' . $sale->sale_id))
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -17,11 +17,11 @@
         <div class="row g-3">
             <div class="col-6 col-md-3">
                 <div class="small text-muted">No. Transaksi</div>
-                <div class="fw-bold">#{{ $sale->sale_id }}</div>
+                <div class="fw-bold">{{ $sale->invoice_num ?: '#' . $sale->sale_id }}</div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="small text-muted">Tanggal &amp; Waktu</div>
-                <div class="fw-semibold">{{ $sale->created_at?->format('d/m/Y H:i') ?? '-' }}</div>
+                <div class="fw-semibold">{{ ($sale->sale_date ?? $sale->created_at)?->format('d/m/Y H:i') ?? '-' }}</div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="small text-muted">Kasir</div>
@@ -30,7 +30,7 @@
             <div class="col-6 col-md-3">
                 <div class="small text-muted">Total Transaksi</div>
                 <div class="fs-5 fw-bold text-primary">
-                    Rp {{ number_format((float) $sale->total, 0, ',', '.') }}
+                    Rp {{ number_format((float) $sale->total_amount, 0, ',', '.') }}
                 </div>
             </div>
         </div>
@@ -57,11 +57,11 @@
                     @forelse ($sale->details as $detail)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
-                            <td>{{ $detail->product->name ?? 'Barang sudah dihapus' }}</td>
-                            <td class="text-nowrap">Rp {{ number_format((float) $detail->price, 0, ',', '.') }}</td>
-                            <td>{{ $detail->quantity }} unit</td>
+                            <td>{{ $detail->product_name ?: ($detail->product->product_name ?? 'Barang sudah dihapus') }}</td>
+                            <td class="text-nowrap">Rp {{ number_format((float) $detail->unit_price, 0, ',', '.') }}</td>
+                            <td>{{ rtrim(rtrim(number_format((float) $detail->quantity, 3, ',', '.'), '0'), ',') }} unit</td>
                             <td class="fw-semibold text-nowrap">
-                                Rp {{ number_format((float) $detail->subtotal, 0, ',', '.') }}
+                                Rp {{ number_format((float) $detail->total, 0, ',', '.') }}
                             </td>
                         </tr>
                     @empty
@@ -76,7 +76,7 @@
                     <tr>
                         <th colspan="4" class="text-end">Total Transaksi</th>
                         <th class="text-primary text-nowrap">
-                            Rp {{ number_format((float) $sale->total, 0, ',', '.') }}
+                            Rp {{ number_format((float) $sale->total_amount, 0, ',', '.') }}
                         </th>
                     </tr>
                 </tfoot>
